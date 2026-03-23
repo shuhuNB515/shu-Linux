@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shu-Linux - 全宇宙开源软件的护身符</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: black;
+            color: white;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        
+        #stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite ease-in-out;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% {
+                opacity: 0.3;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            padding: 20px 0;
+        }
+        
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: gray;
+        }
+        
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .logo-image {
+            width: 200px;
+            height: 200px;
+            margin-bottom: 30px;
+        }
+        
+        .hero h1 {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 24px;
+            margin-bottom: 40px;
+        }
+        
+        .download-btn {
+            display: inline-block;
+            background-color: white;
+            color: black;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 255, 255, 0.3);
+        }
+        
+        .features {
+            padding: 100px 0;
+        }
+        
+        .features h2 {
+            text-align: center;
+            font-size: 40px;
+            margin-bottom: 60px;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background-color: #1a1a1a;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 255, 255, 0.1);
+        }
+        
+        .feature-card i {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+        
+        .download-section {
+            background-color: #1a1a1a;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .download-section h2 {
+            font-size: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .download-box {
+            max-width: 400px;
+            margin: 0 auto;
+            background-color: black;
+            padding: 40px;
+            border-radius: 10px;
+        }
+        
+        .download-box h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        
+        .disclaimer {
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .disclaimer h2 {
+            font-size: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .disclaimer-content {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: rgba(0, 0, 0, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            padding: 30px;
+            font-size: 18px;
+        }
+        
+        footer {
+            background-color: #1a1a1a;
+            padding: 30px 0;
+            text-align: center;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 40px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .features h2,
+            .download-section h2,
+            .disclaimer h2 {
+                font-size: 30px;
+            }
+            
+            .logo-image {
+                width: 150px;
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="stars"></div>
+    
+    <nav>
+        <div class="container nav-content">
+            <div class="logo">Shu-Linux</div>
+            <div class="nav-links">
+                <a href="#features">特性</a>
+                <a href="#download">下载</a>
+                <a href="#disclaimer">免责声明</a>
+            </div>
+        </div>
+    </nav>
+    
+    <section class="hero">
+        <div class="container hero-content">
+            <img src="dragon-logo.png" alt="Shu-Linux Logo" class="logo-image">
+            <h1>Shu-Linux</h1>
+            <p>全宇宙所有开源软件的"护身符"</p>
+            <a href="#download" class="download-btn">下载镜像</a>
+        </div>
+    </section>
+    
+    <section id="features" class="features">
+        <div class="container">
+            <h2>系统特性</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i>⚙️</i>
+                    <h3>内核版本</h3>
+                    <p>Linux 6.7.4</p>
+                </div>
+                <div class="feature-card">
+                    <i>💻</i>
+                    <h3>开发环境</h3>
+                    <p>Python, C/C++, Node.js, Vite, C#</p>
+                </div>
+                <div class="feature-card">
+                    <i>🔍</i>
+                    <h3>网络工具</h3>
+                    <p>Nmap</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="download" class="download-section">
+        <div class="container">
+            <h2>下载 Shu-Linux</h2>
+            <div class="download-box">
+                <h3>Shu-Linux v1.0</h3>
+                <p>镜像文件大小: 约 5.21GB</p>
+                <a href="https://github.com/shuhuNB515/shu-Linux" class="download-btn" target="_blank">
+                    <i>📥</i> 从 GitHub 下载
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <section id="disclaimer" class="disclaimer">
+        <div class="container">
+            <h2>免责声明</h2>
+            <div class="disclaimer-content">
+                <p>本系统 (Shu-Linux) 按'原样 (AS IS)'提供，没有任何形式的明示或暗示保证。创世神不对任何人使用本系统造成的硬盘格式化、数据丢失、电脑爆炸、被老板开除等任何后果负责！</p>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Shu-Linux. 全宇宙开源软件的护身符.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // 生成星空背景
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const starsCount = 200;
+            
+            for (let i = 0; i < starsCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                
+                // 随机位置
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                
+                // 随机大小
+                const size = Math.random() * 3 + 1;
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                
+                // 随机闪烁延迟
+                star.style.animationDelay = Math.random() * 3 + 's';
+                
+                starsContainer.appendChild(star);
+            }
+        }
+        
+        // 移动星星
+        function moveStars() {
+            const stars = document.querySelectorAll('.star');
+            stars.forEach(star => {
+                let x = parseFloat(star.style.left);
+                let y = parseFloat(star.style.top);
+                
+                // 缓慢移动
+                x += 0.01;
+                y += 0.01;
+                
+                // 循环
+                if (x > 100) x = 0;
+                if (y > 100) y = 0;
+                
+                star.style.left = x + '%';
+                star.style.top = y + '%';
+            });
+            
+            requestAnimationFrame(moveStars);
+        }
+        
+        // 初始化
+        window.addEventListener('DOMContentLoaded', () => {
+            createStars();
+            moveStars();
+        });
+    </script>
+</body>
+</html>
